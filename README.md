@@ -65,19 +65,3 @@ Optional flags:
    cookie flags (Secure/HttpOnly), and flags login forms served over plain HTTP.
 6. **Report Generator** aggregates all findings, sorts by severity, and
    renders a self-contained HTML report with remediation guidance per finding.
-
-## Suggested Extensions (for a stronger final-year submission)
-- Add a FastAPI wrapper + React dashboard (matches your NT15 stack) so scans
-  can be triggered and viewed from a web UI instead of the CLI.
-- Add authenticated scanning (pass session cookies/login flow so it can
-  scan pages behind a login).
-- Add rate-limiting/delay between requests to avoid overwhelming the target.
-- Export report as PDF in addition to HTML.
-- Add a scoring system (e.g. CVSS-style) instead of just High/Medium/Low.
-- Containerize with Docker for easy demo/deployment during your viva.
-
-## Tested Against
-Verified end-to-end against a local intentionally-vulnerable Flask test app
-(SQL injection via string concatenation, reflected XSS via unescaped output,
-missing CSRF token, missing security headers) — the scanner correctly
-identified all seeded vulnerabilities with 100% detection in that test.
